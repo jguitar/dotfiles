@@ -13,21 +13,21 @@ hbackup() {
     unset app
 
     case $PWD in
-        $HOME/Documents/source/barkibu/pas* )
+        $HOME/source/barkibu/pas* )
             app=${apps["PAS:$1"]:-$apps["PAS:pre"]}
             project=pas
             db_user=pas_system
             db_name=pas_dev
             docker_db_container=pas-db-1
         ;;
-        $HOME/Documents/source/barkibu/barkibu_insurance* )
+        $HOME/source/barkibu/barkibu_insurance* )
             app=${apps["Funnel:$1"]:-$apps["Funnel:pre"]}
             project=barkibu_insurance
             db_user=postgres
             db_name=barkibu_insurance_dev
             docker_db_container=barkibu_insurance-postgres-1
         ;;
-        $HOME/Documents/source/barkibu/global_admin* )
+        $HOME/source/barkibu/global_admin* )
             app=${apps["GlobalAdmin:$1"]:-$apps["GlobalAdmin:pre"]}
             project=global_admin
             db_user=postgres
@@ -50,6 +50,6 @@ hbackup() {
         echo "Restoring backup..."
         docker exec $docker_db_container pg_restore --verbose --clean --no-acl --no-owner -h localhost -U $db_user -d $db_name /latest-$app.dump
     else
-        echo "ERROR: There's no app configured in this route, check the $HOME/Documents/source/dotfiles/zsh.after/heroku-backup.zsh" >&2
+        echo "ERROR: There's no app configured in this route, check the $HOME/source/dotfiles/zsh.after/heroku-backup.zsh" >&2
     fi
 }

@@ -13,18 +13,18 @@ h() {
     unset project
 
     if [[ $1 != "uat" && $1 != "pro" ]]; then
-        echo "ERROR: There's no environment configured in this route, check the $HOME/Documents/source/dotfiles/zsh.after/heroku.sh" >&2
+        echo "ERROR: There's no environment configured in this route, check the $HOME/source/dotfiles/zsh.after/heroku.sh" >&2
         return 1
     fi
 
     case $PWD in
-        $HOME/Documents/source/barkibu/pas* )
+        $HOME/source/barkibu/pas* )
             project=${projects["PAS:$1"]:-$projects["PAS:pro"]}
         ;;
-        $HOME/Documents/source/barkibu/barkibu_insurance* )
+        $HOME/source/barkibu/barkibu_insurance* )
             project=${projects["Funnel:$1"]:-$projects["Funnel:pro"]}
         ;;
-        $HOME/Documents/source/barkibu/global_admin* )
+        $HOME/source/barkibu/global_admin* )
             project=${projects["GlobalAdmin:$1"]:-$projects["GlobalAdmin:pro"]}
         ;;
     esac
@@ -33,6 +33,6 @@ h() {
         echo "Running rails console in $project"
         heroku run -a $project 'rails c -- --nomultiline'
     else
-        echo "ERROR: There's no project configured in this route, check the $HOME/Documents/source/dotfiles/zsh.after/heroku.sh" >&2
+        echo "ERROR: There's no project configured in this route, check the $HOME/source/dotfiles/zsh.after/heroku.sh" >&2
     fi
 }
